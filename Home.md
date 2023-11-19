@@ -14,7 +14,7 @@ This wiki aims to document the LG ThinQ device ecosystem.
 
 ![rethink drawio](https://github.com/anszom/rethink/assets/7973125/48e6eecd-e77b-43ed-83dd-230b274fe967)
 
-Normally, the ThinQ App communicates only with LG's cloud services (I haven't investigated this part). 
+Normally, the [ThinQ App](PieceOfCrapp) communicates only with LG's cloud services (I haven't investigated this part). 
 
 During device setup, the app connects to a SoftAP exposed by the wi-fi module and communicates with a special [setup protocol](SetupProtocol). The app provides the Wi-Fi credentials and other information to the module. After this setup (or "provisioning") is completed, the module stores the information in persistent memory and [communicates with the cloud](CloudProtocol) exclusively (no listening ports are opened) until the user resets the module using an appliance-specific sequence.
 
