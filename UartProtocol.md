@@ -1,8 +1,6 @@
 This page describes the format of the data exchanged over the UART interface between the ["modem"](LCW-007) and the appliance.
 
-Various debug messages suggest that the packet should contain some kind of [TLV](https://en.wikipedia.org/wiki/Type%E2%80%93length%E2%80%93value) structure
-
-# Packet format
+# Framing format
 
 An example packet looks like this:
 ```
@@ -19,4 +17,56 @@ byte-index: 00 01 02 03 04 05 06 07 08 .....
 - byte9+ - payload
 - last two bytes - crc16 (xmodem variant) checksum of all preceding bytes
 
-#
+# [TLV](https://en.wikipedia.org/wiki/Type%E2%80%93length%E2%80%93value) payload
+
+The payload seems to follow a type-length-value structure. The first 12 bits indicate the type ID, the next 2 bits are the payload length (0..3). If payload length is zero, the payload is encoded in the low 4 bits of the second byte. Otherwise, the low 4 bits are ignored, and the payload is read from subsequent bytes.
+
+See the following ASCII art for reference:
+```
+MSB  LSB|
+  byte0 |  byte1 | byte2..4
+76543210|76543210|
+             ^^^^----------- value (if length == 0)
+                   ^^^^^^^^- value (if length > 0)
+           ^^--------------- length (0..3)
+^^^^^^^^^^^----------------- type
+```
+
+Here is some annotated output from the [debug console](LCW-007#debug-uart) captured while parsing a long TLV message:
+
+```
+[04 00 00 00 87 02 01 9F 49 B0 01 B0 50 57 B0 A0 01 7C B0 C1 B1 03 B3 06 B3 4F B4 C7 B5 82 B5 41 B5 43 B6 A0 4D 81 B6 F0 69 04 09 B7 01 BC 40 BD 47 B5 C0 B6 10 24 B6 46 B5 C1 B6 00 B6 46 B5 C2 B6 00 B6 46 B5 C4 B6 10 2C B6 46 B5 C6 B6 10 2C B6 46 5B C5 ]
+@@=======================84
+
+B001 tlv t=704 l=0 v=1
+B05057 tlv t=705 l=1 v=87
+B0A0017C tlv t=706 l=2 v=380
+B0C1 tlv t=707 l=0 v=1
+B103 tlv t=708 l=0 v=3
+B306 tlv t=716 l=0 v=6
+B34F tlv t=717 l=0 v=15
+B4C7 tlv t=723 l=0 v=7
+B582 tlv t=726 l=0 v=2
+B541 tlv t=725 l=0 v=1
+B543 tlv t=725 l=0 v=3
+B6A04D81 tlv t=730 l=2 v=19841
+B6F0690409 tlv t=731 l=3 v=6882313
+B701 tlv t=732 l=0 v=1
+BC40 tlv t=753 l=0 v=0
+BD47 tlv t=757 l=0 v=7
+B5C0 tlv t=727 l=0 v=0          
+B61024 tlv t=728 l=1 v=36
+B646 tlv t=729 l=0 v=6
+B5C1 tlv t=727 l=0 v=1
+B600 tlv t=728 l=0 v=0
+B646 tlv t=729 l=0 v=6
+B5C2 tlv t=727 l=0 v=2
+B600 tlv t=728 l=0 v=0
+B646 tlv t=729 l=0 v=6
+B5C4 tlv t=727 l=0 v=4
+B6102C tlv t=728 l=1 v=44
+B646 tlv t=729 l=0 v=6
+B5C6 tlv t=727 l=0 v=6
+B6102C tlv t=728 l=1 v=44
+B646 tlv t=729 l=0 v=6
+```
