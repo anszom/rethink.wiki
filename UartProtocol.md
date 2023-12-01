@@ -8,9 +8,12 @@ byte-index: 00 01 02 03 04 05 06 07 08 .....
             04 00 00 00 65 01 01 01 02 AA 43 E6 CD
 ```
 
-- byte0..byte3 - unknown, always 04000000
+- byte0 - usually `04`; `A5` triggers a different code path labelled "EO packet"
+- byte1..byte3 - unknown, always all-zero
 - byte4: `65` on modem->appliance messages, `87` on appliance->modem messages
-- byte5 - unknown
+- byte5 - unknown, usually 1 or 2
+  - values between 2 and 0x66 trigger a different code path labelled "SUPERSET"
+  - values between 0xf0 and 0xf9 trigger a different code path mentioning an "extended tlv" format
 - byte6 - unknown
 - byte7 - likely a sequence number, increasing between requests, echoed on responses
 - byte8 - length of payload
