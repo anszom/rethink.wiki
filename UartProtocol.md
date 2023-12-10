@@ -11,10 +11,20 @@ byte-index: 00 01 02 03 04 05 06 07 08 .....
 - byte0 - usually `04`; `A5` triggers a different code path labelled "EO packet"
 - byte1..byte3 - unknown, always all-zero
 - byte4: `65` on modem->appliance messages, `87` on appliance->modem messages
-- byte5 - unknown, usually 1 or 2
-  - values between 2 and 0x66 trigger a different code path labelled "SUPERSET"
-  - values between 0xf0 and 0xf9 trigger a different code path mentioning an "extended tlv" format
-- byte6 - unknown
+- byte5: - unknown, usually 1 or 2
+  For appliance->modem messages, the following code paths have been identified:
+  - 0x01 or 0x02 - behaviour depends on byte6:
+    - byte6=0x01 - an ACK will be sent in response to this
+    - byte6=0x02
+    - byte6=0x03
+    - byte6=0x04
+    - byte6=0x10 - is an ACK packet. byte5 and byte7 mirror the request's bytes, and the payload is empty
+    - byte6=0x1f
+    - byte6=0x21
+    - byte6=0x22
+  - between 0x3 and 0x66 - code path labelled "SUPERSET"
+  - between 0xf0 and 0xf9 trigger a different code path mentioning an "extended tlv" format
+- byte6 - depends on byte5, see above
 - byte7 - likely a sequence number, increasing between requests, echoed on responses
 - byte8 - length of payload
 - byte9+ - payload
