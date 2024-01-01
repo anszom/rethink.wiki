@@ -128,6 +128,8 @@ All messages are published to the `lime/devices/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 
 - `data` is a hex-encoded byte sequence.
 
-   If the first bytes are `0000`, the remaining bytes are to be sent to the [UART interface](UartProtocol)
+   The first two bytes determine wheter the payload is to be sent to the [UART interface](UartProtocol), or is destined to the "modem" itself. I don't know the exact conditions, but I'm only interested in the UART packets, they are formatted as follows:
 
-   Otherwise, the contents should be processed locally on the "modem", purpose unknown.
+  - the first byte (the debug output labels it "a") is set to `01` if reliable delivery is required, `00` otherwise. The "reliable" packets will be retransmitted by the modem a few times if an acknowledgement is not received from the device.
+  - the second byte (the debug output labels it "s") is set to `01` if the acknowledgement is to be forwared to the cloud, `00` otherwise
+  - remaining bytes are forwarded unchanged to the device (although I think that the CRC checksum must be valid)
