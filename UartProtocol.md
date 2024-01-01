@@ -25,14 +25,14 @@ byte-index: 00 01 02 03 04 05 06 07 08 .....
   - between 0x3 and 0x66 - code path labelled "SUPERSET"
   - between 0xf0 and 0xf9 trigger a different code path mentioning an "extended tlv" format
 - byte6 - depends on byte5, see above
-- byte7 - likely a sequence number, increasing between requests, echoed on responses
+- byte7 - sometimes this looks like a sequence number, increasing between requests, echoed on responses
 - byte8 - length of payload
 - byte9+ - payload
 - last two bytes - crc16 (xmodem variant) checksum of all preceding bytes
 
 # [TLV](https://en.wikipedia.org/wiki/Type%E2%80%93length%E2%80%93value) payload
 
-The payload seems to follow a type-length-value structure. The first 12 bits indicate the type ID, the next 2 bits are the payload length (0..3). If payload length is zero, the payload is encoded in the low 4 bits of the second byte. Otherwise, the low 4 bits are ignored, and the payload is read from subsequent bytes.
+The payload (in most cases) seems to follow a type-length-value structure. The first 12 bits indicate the type ID, the next 2 bits are the payload length (0..3). If payload length is zero, the payload is encoded in the low 4 bits of the second byte. Otherwise, the low 4 bits are ignored, and the payload is read from subsequent bytes.
 
 See the following ASCII art for reference:
 ```
@@ -83,3 +83,5 @@ B5C6 tlv t=727 l=0 v=6
 B6102C tlv t=728 l=1 v=44
 B646 tlv t=729 l=0 v=6
 ```
+
+See [TLV map]
