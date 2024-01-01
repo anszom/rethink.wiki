@@ -14,8 +14,8 @@ byte-index: 00 01 02 03 04 05 06 07 08 .....
 - byte5: - unknown, usually 1 or 2
   For appliance->modem messages, the following code paths have been identified:
   - 0x01 or 0x02 - behaviour depends on byte6:
-    - byte6=0x01 - an ACK will be sent in response to this
-    - byte6=0x02
+    - byte6=0x01 - an ACK will be sent in response to this. This value is used when querying the device
+    - byte6=0x02 - this value is used when sending commands to the device
     - byte6=0x03
     - byte6=0x04
     - byte6=0x10 - is an ACK packet. byte5 and byte7 mirror the request's bytes, and the payload is empty
@@ -45,7 +45,7 @@ MSB  LSB|
 ^^^^^^^^^^^----------------- type
 ```
 
-Here is some annotated output from the [debug console](LCW-007#debug-uart) captured while parsing a long TLV message:
+<details><summary>Here is some annotated output from the [debug console](LCW-007#debug-uart) captured while parsing a long TLV message (click to expand)</summary>
 
 ```
 [04 00 00 00 87 02 01 9F 49 B0 01 B0 50 57 B0 A0 01 7C B0 C1 B1 03 B3 06 B3 4F B4 C7 B5 82 B5 41 B5 43 B6 A0 4D 81 B6 F0 69 04 09 B7 01 BC 40 BD 47 B5 C0 B6 10 24 B6 46 B5 C1 B6 00 B6 46 B5 C2 B6 00 B6 46 B5 C4 B6 10 2C B6 46 B5 C6 B6 10 2C B6 46 5B C5 ]
@@ -84,4 +84,6 @@ B6102C tlv t=728 l=1 v=44
 B646 tlv t=729 l=0 v=6
 ```
 
-See [TLV map]
+</details>
+
+The meaning of various type/value pairs are described on the [Communicating with devices](Communicating-with-devices) page.
