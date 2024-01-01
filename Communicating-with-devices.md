@@ -15,11 +15,12 @@ For now all the data here is collected from a wall-mounted AC unit ("LG DualCool
 | type(hex) | meaning | value |
 |-----------|---------|-------|
 | 1f7 | On/off status | off=0, on=1 |
-| 1f9 | Operation mode | heat=4, auto=6 |
+| 1f9 | Operation mode | cool=0, dry=1, fan=2, heat=4, auto=6 |
 | 1fa | Fan speed | |
 | 1fd | Room temperature | in half-degrees celsius, so 21.5°C is represented by 43 |
 | 1fe | Target temperature | see above |
 | 21f | Light (display) on/off | off=0, on=1 |
+| 232 | cumulative energy consumption? | the value is increasing continuously. I haven't determined the unit nor if any wraparound occurs |
 | 321 | Vertical swing | |
 | 322 | Horizontal swing | |
 | ... | To be continued... | | 
