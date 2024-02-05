@@ -87,3 +87,16 @@ B646 tlv t=729 l=0 v=6
 </details>
 
 The meaning of various type/value pairs are described on the [Communicating with devices](Communicating-with-devices) page.
+
+# Bugs
+
+My AC unit intermittently sends malformed packets. An example sequence is below:
+```
+0000040000008702045C767E447DC17E837F502B7F9028C846C89064C8C08340838083C0868086C0870087C0894088408A038A50598A808CA003828CD038ACD03CD540D580C900CAD083CB105FCB40CB8CCBC0CC10CCCC5043CC905F8B40BF600471BFE004E3BFA00471C0200378BE5084BE90871B00BED043C300C340C0C0C380D1D4
+0301040000008701100000EC3C
+0000040000008702045D767E447DC17E837F502B7F9028C846C89064C8C08340838083C0868086C0870087C0894088408A038A50598A808CA003828CD038ACD03CD540D580C900CAD083CB105FCB40CB8CCBC0CC10CCCC5043CC905F8B40BF600471BFE004E30000000000000000000000BE90871B00BED043C300C340C0C0C380AC03
+```
+
+Note that the third packet is almost identical to the first, save for a different sequence number (5D instead of 5C), and a bunch of bytes replaced by 00. Note that the CRC is CORRECT!
+
+I don't have any explanation for this other than a software bug either in the modem or the AC firmware itself. There is about 25-30% possibility that such packets will pass TLV parsing correctly. I don't yet have any ideas on how to protect against this.
