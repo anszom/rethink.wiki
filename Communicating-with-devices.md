@@ -12,17 +12,17 @@ For now all the data here is collected from a wall-mounted AC unit ("LG DualCool
 
 ## Incoming properties
 
-| type(hex) | meaning | value |
+| type(hex) | meaning | value(dec) |
 |-----------|---------|-------|
 | 1f7 | On/off status | off=0, on=1 |
 | 1f9 | Operation mode | cool=0, dry=1, fan=2, heat=4, auto=6 |
-| 1fa | Fan speed | |
+| 1fa | Fan speed | 2-6 correspond to the number of "bars" on the IR remote, auto=8 |
 | 1fd | Room temperature | in half-degrees celsius, so 21.5°C is represented by 43 |
 | 1fe | Target temperature | see above |
 | 21f | Light (display) on/off | off=0, on=1 |
 | 232 | cumulative energy consumption? | the value is increasing continuously. I haven't determined the unit nor if any wraparound occurs |
-| 321 | Vertical swing | |
-| 322 | Horizontal swing | |
+| 321 | Vertical swing | off=0, top=1, in between=2,3,4,5, bottom=6, full range=100 |
+| 322 | Horizontal swing | off=0, leftmost=1, in between=2,3,4, rightmost=5, left half=13 (as in 1-3, get it?), right half=35 (as in 3-5), full range=100 |
 | ... | To be continued... | | 
 
 ## Sending queries
