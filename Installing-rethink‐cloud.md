@@ -20,7 +20,7 @@ Note that rethink-cloud replaces the original ThinQ cloud (from the POV of your 
 
 ```
 $ git clone https://github.com/anszom/rethink
-$ cd rethink
+$ cd rethink/rethink
 $ npm install
 ```
 
