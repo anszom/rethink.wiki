@@ -15,6 +15,8 @@ You will need:
 
 Note that rethink-cloud replaces the original ThinQ cloud (from the POV of your appliance). This means that after configuring your appliance for rethink, it will not communicate with the official services until its Wi-Fi configuration is reset again.
 
+**UPDATE** the newly introduced "bridge" utility allows a rethink-provisioned device to communicate with the official cloud & app. See [the wiki page](Bridge) for details.
+
 ## Step 1: install rethink-cloud
 
 
@@ -86,6 +88,8 @@ proceed at your own risk**
 ## Step 6: done!
 
 At this point, the device should automatically connect to your `rethink` instance, the IP/port redirections will not be needed unless you need to reconfigure your appliance.
+
+If you want the device to be visible on the ThinQ app as well, you may try the experimental [bridge](Bridge) feature. At some point it may get merged into the main rethink-cloud server.
 
 Enable HomeAssistant's MQTT integration and point it to your MQTT server - if you haven't done it already. HA should automatically discover the appliance.
 
