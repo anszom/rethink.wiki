@@ -22,6 +22,7 @@ Note that rethink-cloud replaces the original ThinQ cloud (from the POV of your 
 $ git clone https://github.com/anszom/rethink
 $ cd rethink/rethink
 $ npm install
+$ npm run build
 ```
 
 ## Step 2: configuration
@@ -61,7 +62,7 @@ $ iptables -t nat -I PREROUTING -d <my local ip> -p tcp --dport 443 -j REDIRECT 
 
 Manually:
 ```
-$ node rethink-cloud.js
+$ npm run start
 Rethink cloud ready
 During setup, please ensure that connections to common.lgthinq.com:443 are redirected to rethink.lan:4433
 HA mqtt connection established
@@ -79,7 +80,7 @@ proceed at your own risk**
 1. Download the `rethink` repo on your Wi-Fi-capable Linux machine.
 2. Enter wifi setup mode on your device (for the AC it's a two-key combo on the remote)
 3. Connect to the Wi-Fi network offered by the device (see [here](SetupProtocol) for details)
-4. Run `node rethink-setup.js 192.168.120.254 YOUR_SSID YOUR_PASSWORD`
+4. Run `npx tsx rethink-setup.ts 192.168.120.254 YOUR_SSID YOUR_PASSWORD`
 5. In case of the AC, it should beep several times, afterwards it will connect to your Wi-Fi network and `rethink-cloud`, assuming that you've configured everything correctly
 
 ## Step 6: done!
