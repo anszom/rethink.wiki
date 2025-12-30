@@ -88,7 +88,19 @@ proceed at your own risk**
 
 The expected output of `rethink-cloud` will look like this:
 ```
+Rethink cloud ready
+During setup, please ensure that connections to common.lgthinq.com:443 are redirected to rethink.lan:4433
+HA mqtt connection established
+common.lgthinq.com /route
+rethink.lan /route/certificate
+rethink.lan /route/certificate?name=common-server
+rethink.lan /device/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX/certificate
+rethink.lan /route/certificate
+rethink.lan /route/certificate?name=aws-iot
+clip/provisioning/devices/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX { ... }
 ```
+
+If the output stops at `common.lgthinq.com /route`, re-check if the hostname you specified in [config.json](#step-2-configuration) is a proper DNS name.
 
 ## Step 6: done!
 
