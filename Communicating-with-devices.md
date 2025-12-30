@@ -8,6 +8,8 @@ We are interested only in the forwarded messages. These are formatted as describ
 
 For now all the data here is collected from a wall-mounted AC unit ("LG DualCool Standard", RAC_056905_WW). Contributions are welcome!
 
+**NOTE** it appears that some other ThinQ devices don't follow the TLV scheme. This document will need to be updated.
+
 # RAC_056905_WW (LG DualCool Standard)
 
 ## Incoming properties
