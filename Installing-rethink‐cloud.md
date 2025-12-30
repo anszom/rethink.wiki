@@ -50,6 +50,7 @@ Edit the `config.json` file. The important parts have been marked in the example
 ```
 
 1. Substitute XXXXXXXXXXXX with the hostname of the server hosting rethink-cloud. This must be a DNS name resolvable from your local network. You may keep the default if you configure `rethink.lan` to resolve to the right address.
+**NOTE**: names resolved by mDNS (commonly: `something.local`) will NOT work, as the WiFi module doesn't have an mDNS resolver. 
 2. Substitute YYYYYYYYYYY with the IP/port of your MQTT broker. rethink-cloud hosts a separate private MQTT broker for the appliances, but it is not meant to be used by other clients (except for development and/or debugging).
 3. Note that the https port is configured as 4433 instead of the default 443 to avoid permission issues. You may change it to 443 if you know what you're doing.
 
@@ -84,6 +85,10 @@ proceed at your own risk**
 3. Connect to the Wi-Fi network offered by the device (see [here](SetupProtocol) for details)
 4. Run `npx tsx rethink-setup.ts 192.168.120.254 YOUR_SSID YOUR_PASSWORD`
 5. In case of the AC, it should beep several times, afterwards it will connect to your Wi-Fi network and `rethink-cloud`, assuming that you've configured everything correctly
+
+The expected output of `rethink-cloud` will look like this:
+```
+```
 
 ## Step 6: done!
 
