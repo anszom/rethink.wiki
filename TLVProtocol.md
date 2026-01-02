@@ -1,8 +1,23 @@
-This page describes the format of the data exchanged over the UART interface between the ["modem"](LCW-007) and the appliance.
+This page describes the TLV-based packet format as used by the "LG DualCool" AC.
 
-# Framing format
+# MQTT layer
 
-An example packet looks like this:
+## device-to-cloud messages
+
+The packets published by the modem have a two-byte header. If the header is `0000`, the remaining bytes describe a packet received from the appliance via UART.
+Otherwise, the contents were generated locally on the "modem", purpose unknown.
+
+## cloud-to-device messages
+
+The first two bytes determine wheter the payload is to be sent to the UART interface, or is destined to the "modem" itself. I don't know the exact conditions, but I'm only interested in the UART packets, they are formatted as follows:
+
+- the first byte (the debug output labels it "a") is set to `01` if reliable delivery is required, `00` otherwise. The "reliable" packets will be retransmitted by the modem a few times if an acknowledgement is not received from the device.
+- the second byte (the debug output labels it "s") is set to `01` if the acknowledgement is to be forwared to the cloud, `00` otherwise
+- remaining bytes are forwarded unchanged to the device (although I think that the CRC checksum must be valid)
+
+# UART framing format
+
+An example packet on the UART interface looks like this:
 ```
 byte-index: 00 01 02 03 04 05 06 07 08 .....
             04 00 00 00 65 01 01 01 02 AA 43 E6 CD
@@ -86,7 +101,7 @@ B646 tlv t=729 l=0 v=6
 
 </details>
 
-The meaning of various type/value pairs are described on the [Communicating with devices](Communicating-with-devices) page.
+The meaning of various type/value pairs depend on the device. For example, [LG DualCool AC](Appliance%3ARAC_056905_WW).
 
 # Bugs
 

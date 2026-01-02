@@ -2,13 +2,20 @@ Welcome to the rethink wiki!
 
 This wiki aims to document the LG ThinQ device ecosystem.
 
+Installation instructions are [here](Installing-rethink‐cloud)
+
 # Home Appliances
 
-- LG DualCool Standard Wall-mounted Air Conditioner comes equipped with an [LCW-007](LCW-007) module, called "modem" in the firmware.
+- [LG DualCool Standard Wall-mounted Air Conditioner](Appliance%3ARAC_056905_WW) - mostly supported
+- [LW1823HRSM, Smart Window Air Conditioner](Appliance%3AWIN_056905_WW) - mostly supported
+- [LF29H8330S, Standard-Depth 4-Door French Door Refrigerator](Appliance%3A2REF11EIDA__4) - preliminary support,
+- [GSJV71PZTE, LG Side by Side Refrigerator](Appliance%3A2RES1VE61NFA2) - work in progress,
+- [Washing Machine (name unknown)](Appliance%3AY_V8_Y___W.B32QEUK) - preliminary support,
 
 # Modules
 
 - [LCW-007](LCW-007)
+- [LCWB-001](LCWB-001)
 
 # Communications overview
 

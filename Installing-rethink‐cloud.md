@@ -1,8 +1,8 @@
 # So, you want to de-cloud your ThinQ appliance?
 
-rethink-cloud is a Node.js-based server which translates the ThinQ protocol into simple MQTT messages (compatible with [HomeAssistant](https://www.home-assistant.io/integrations/mqtt) wherever possible). It runs in your local network and pretends to be the ThinQ cloud.
+rethink-cloud is a Node.js-based server which translates the ThinQ protocol into simple MQTT messages (compatible with [HomeAssistant](https://www.home-assistant.io/integrations/mqtt) wherever possible). It runs in your local network and pretends (to your appliances) to be the ThinQ cloud.
 
-The software has been tested only by me and only with one appliance, so consider it experimental.
+The software has been tested only by a handful of users, so consider it experimental.
 
 You will need:
 
@@ -10,7 +10,7 @@ You will need:
 - a Linux server to host `rethink-cloud`
 - a MQTT broker (for example mosquitto)
 - a Linux computer with Wi-Fi for initial setup
-- a [supported](Communicating-with-devices) ThinQ appliance
+- a [supported](Home#Home-Appliances) ThinQ appliance for the best experience, or an unsupported one if you are willing to work on [adding support](Supporting-new-devices) for it :) Note that the [bridge](Bridge) utility works with unsupported appliances too!
 - [HomeAssistant](https://www.home-assistant.io/) - not required, but rethink-cloud will not be very useful on its own.
 
 Note that rethink-cloud replaces the original ThinQ cloud (from the POV of your appliance). This means that after configuring your appliance for rethink, it will not communicate with the official services until its Wi-Fi configuration is reset again.
@@ -108,6 +108,6 @@ At this point, the device should automatically connect to your `rethink` instanc
 
 If you want the device to be visible on the ThinQ app as well, you may try the experimental [bridge](Bridge) feature. At some point it may get merged into the main rethink-cloud server.
 
-Enable HomeAssistant's MQTT integration and point it to your MQTT server - if you haven't done it already. HA should automatically discover the appliance.
+Enable HomeAssistant's MQTT integration and point it to your MQTT server - if you haven't done it already. If the device is supported by `rethink`, HA should automatically discover the appliance.
 
 ![rethink-HA](https://github.com/anszom/rethink/assets/7973125/02b56778-209d-42d9-b3a0-01f590dfb1ee)
