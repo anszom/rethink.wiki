@@ -45,7 +45,7 @@ MSB  LSB|
 ^^^^^^^^^^^----------------- type
 ```
 
-<details><summary>Here is some annotated output from the [debug console](LCW-007#debug-uart) captured while parsing a long TLV message (click to expand)</summary>
+<details><summary>Here is some annotated output from the <a href="LCW-007#debug-uart">debug console</a> captured while parsing a long TLV message (click to expand)</summary>
 
 ```
 [04 00 00 00 87 02 01 9F 49 B0 01 B0 50 57 B0 A0 01 7C B0 C1 B1 03 B3 06 B3 4F B4 C7 B5 82 B5 41 B5 43 B6 A0 4D 81 B6 F0 69 04 09 B7 01 BC 40 BD 47 B5 C0 B6 10 24 B6 46 B5 C1 B6 00 B6 46 B5 C2 B6 00 B6 46 B5 C4 B6 10 2C B6 46 B5 C6 B6 10 2C B6 46 5B C5 ]
