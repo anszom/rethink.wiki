@@ -21,6 +21,7 @@ The following bytes have been identified
 |3|Ice Plus command|1 = off, 2 = on |
 |5|Smart grid command|0 = off, 2 = on<br>What's 1 then? Power reduced by grid command? |
 |7|Door status|1 = open, 0 = closed<br>No differentiation between each of the 4 doors/drawers. Set to 1 if any door is open. |
+|8| temperature unit | 0=fahrenheit 1=celsius |
 |10|Panel lock command|1=unlocked, 2=locked|
 |13|Flex drawer setpoint|Values: 1 - chilled wine. 2 - deli/snacks. 3 - cold drink. 4 - meat/seafood. 5 - freezer|
 |32|In-door ice command|0 = off, 1 = on, 2 = ice full|
