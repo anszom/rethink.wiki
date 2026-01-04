@@ -32,8 +32,8 @@ The following bytes in the state block have been identified
 
 | byte index<br>(zero-based)| field | description |
 |-|-|-|
-|1|fridge temp setpoint|Formula = 44 - value (in decimal). E.g. if byte 74 is 10, then setpoint is 34 °F |
-|2|freezer temp setpoint|Formula: 6 - value (in decimal, for °F). E.g. if byte 75 is 12, then setpoint is -6 °F |
+|1|fridge temp setpoint|Formula = 44 - value (in decimal). E.g. if value is 10, then setpoint is 34 °F |
+|2|freezer temp setpoint|Formula: 6 - value (in decimal, for °F). E.g. if value is 12, then setpoint is -6 °F |
 |3|Ice Plus command|1 = off, 2 = on |
 |5|Smart grid command|0 = off, 2 = on<br>What's 1 then? Power reduced by grid command? |
 |7|Door status|1 = open, 0 = closed<br>No differentiation between each of the 4 doors/drawers. Set to 1 if any door is open. |
