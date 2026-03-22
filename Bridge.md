@@ -1,63 +1,60 @@
 # Bridge mode
 
-The current release of rethink includes a "bridge" utility, which allows a single device to be "bridged" to the official services, while it is still provisioned to the local `rethink` instance.
-
-The utility registers with the ThinQ cloud in the role of a device, adds the device to your ThinQ account, and forwards the control messages to/from the device (via rethink-cloud's mqtt interface). This serves two purposes:
+Rethink server now includes a built-in "bridge" mode, which allows selected devices to be "bridged" to the official services. This may serve two purposes:
 1. The device may be controlled both via rethink/HomeAssistant and the official LG app
 2. The communications triggered by the offical app can be observed and reverse-engineered.
 
-It is a very early release, I hope that having such tool available will allow others to reverse-engineer the protocols of other devices - ones that I don't have access to.
-
 ## Usage
+
+### Preqrequisites
 
 First, the `rethink-cloud` server needs to be installed, and the device must complete the provisioning process. See the [installation guide](Installing-rethink%E2%80%90cloud) for details.
 
 Note that the provisioning process appears to be common between various ThinQ devices, and so it may actually work even if the device isn't supported by rethink.
 
-The bridge utility can be started by the following command:
-```
-node dist/experimental/bridge/bridge.js [rethinkMqtt] [countryCode] [deviceType] [modelName] [deviceId]
-```
-Options:
-- `rethinkMqtt` - mqtt (unencrypted) url to a local rethink server
-- `countryCode` - two-character country code identifier matching your ThinQ account
-- `deviceType` - device type identifier, usually consists of three digits, this is a constant value provided by the device during provisioning
-- `modelName` - device model identifier, alphanumeric, this is a constant value provided by the device during provisioning
+**Important**: you will need to know the "deviceType" of the device. This is usually a 3-digit number, it will be printed out during the provisioning process (Thinq2).
 
-for example:
-```
-node dist/experimental/bridge/bridge.js mqtt://rethink.lan:1884/ PL 401 RAC_056905_WW 68b5784e-3ae6-40ce-86d6-111fec8838e8
-```
+After you complete provisioning, you should see your device in the management panel:
 
-On the initial invocation, the script will need to obtain OAuth tokens for your ThinQ account, in order to register the device with your account. An URL will be printed on stdout:
-```
-Connecting to mqtt://kukuck:1884
-Trying to register device with ThinQ cloud
-Use your browser to log in at https://.../
-Paste the post-login URL here: 
-```
+<img width="462" height="104" alt="image" src="https://github.com/user-attachments/assets/c29939cb-25d6-4217-8685-b14789c1a469" />
 
-You need to open the URL in a web browser and complete the login process. A blank-ish page with a complex URL (like https://kr.m.lgaccount.com/login/iabClose?...) will appear. Copy the URL back to the terminal.
+### ThinQ login
 
-```
-Found code: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-Welcome you@youremail.something!
-Listing devices
-[
-  '68b5784e-3ae6-40ce-86d6-111fec8838e8'
-]
-Removing device from home
-Fetching otp key
-Registering new device
-Fetching API urls
-Fetching CA cert
-Trying to generate a certificate with otp XXXXXXXXXXXXXXXXXXXXXX...
-Adding device to home
-Starting bridging
-Starting simulated appliance
-Connecting to ssl://a3phael99lf879.iot.eu-west-1.amazonaws.com:8883
-connected
-(mqtt messages will be logged here)
-```
+Note that this needs to be done only once, even if you have multiple devices.
+Open the management interface and select the "Log into your account" button.
 
-The OAuth2 tokens will be cached in `.oauth2.json`. Device-specific credentials will be stored in `.bridge_${deviceId}.json`. On subsequent runs, the authentication & registration process will be skipped.
+<img width="244" height="93" alt="image" src="https://github.com/user-attachments/assets/e272b0f8-d430-4504-8228-2da8c908bd3b" />
+
+You will need to enter the country code matching your LG account, then click "Log in"
+
+<img width="427" height="232" alt="image" src="https://github.com/user-attachments/assets/d4230938-92f4-430e-b18f-0d136afc2c6e" />
+
+At this point, a pop-up window will open. You may need to unblock it in your browser. Continue the login process on the LG login page.
+
+<img width="296" height="387" alt="image" src="https://github.com/user-attachments/assets/cd816e46-bc0a-475b-a07c-58f9f50e8e9b" />
+
+The login process will complete with a blank page. Copy its URL.
+
+<img width="268" height="106" alt="image" src="https://github.com/user-attachments/assets/e4008208-009f-4fdf-8eac-4123f306bd6e" />
+
+And paste into the rethink panel.
+
+<img width="421" height="228" alt="image" src="https://github.com/user-attachments/assets/d2ea62f3-40e6-40b4-8f67-1d941cdbf95f" />
+
+Finally, click continue. If everything goes well, you should see "Status: Ok".
+
+### Device setup
+
+Simply toggle the big switch in the "Bridge" column. For Thinq2 devices, you will need to enter the deviceType now:
+
+<img width="334" height="160" alt="image" src="https://github.com/user-attachments/assets/bfc83720-97a7-486f-b43b-dcad29f421f0" />
+
+A series of "toast" notifications will report on the registration process.
+
+<img width="193" height="181" alt="image" src="https://github.com/user-attachments/assets/484e9374-71ab-4f8b-8618-ff2a1d92b0ac" />
+
+You can now open the ThinQ app to verify that the connection was successful.
+
+## Saved data
+
+The bridge mode needs to store your account & your devices' authentication data. The storage location is specified in the configuration file, by default it's the `state` directory.

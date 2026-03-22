@@ -1,6 +1,7 @@
 Brand name: Standard-Depth 4-Door French Door Refrigerator  
 Official model name: LF29H8330S  
-ThinQ Model ID: `2REF11EIDA__4`  
+ThinQ Model ID: `2REF11EIDA__4`
+Platform: Thinq2
 
 This is a fridge/freezer, with a flex temp drawer, in door water/ice maker, and a freezer ice maker.
 

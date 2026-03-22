@@ -1,4 +1,4 @@
-Once connected to the user's Wi-Fi network ThinQ devices communicate with LG's cloud service using HTTPs and MQTTs. No incoming connections are accepted.
+Once connected to the user's Wi-Fi network ThinQ2 devices communicate with LG's cloud service using HTTPs and MQTTs. No incoming connections are accepted.
 
 # Provisioning
 
@@ -8,7 +8,7 @@ Steps:
 
 ## Find mqttServer & apiServer
 
-TODO: find out if this step is skipped when mqttServer & apiServer are provided using the [setup protocol](SetupProtocol#getDeviceInfo).
+TODO: find out if this step is skipped when mqttServer & apiServer are provided using the [setup protocol](SetupProtocol%3AJSON#getDeviceInfo).
 
 The device sends a https request to `https://comon.lgthinq.com/route` (this URL is stored in the firmware and not modified in normal operation). **any HTTPS certificate is accepted**.
 

@@ -1,6 +1,7 @@
 Brand name: LG Side by Side Refrigerator
 Official model name: GSJV71PZTE  
 ThinQ Model ID: `2RES1VE61NFA2`  
+Platform: Thinq2
 
 This is a fridge/freezer.
 

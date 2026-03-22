@@ -1,6 +1,7 @@
 Brand name: LG DualCool Standard Wall-mounted Air Conditioner  
 ThinQ Model ID: `RAC_056905_WW`  
 Wi-Fi module: [LCW-007](LCW-007)
+Platform: Thinq2
 
 This is a simple split-type AC unit. It uses the ["TLV" protocol](TLVProtocol) for communications. Below is a list of observed property *types* and their meaning.
 
