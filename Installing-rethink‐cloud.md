@@ -83,10 +83,13 @@ Edit the `config.json` file. The important parts have been marked in the example
 ```
 
 1. Substitute XXXXXXXXXXXX with the hostname of the server hosting rethink-cloud. This must be a DNS name resolvable from your local network. You may keep the default if you configure `rethink.lan` to resolve to the right address.
-**NOTE**: names resolved by mDNS (commonly: `something.local`) will NOT work, as the WiFi module doesn't have an mDNS resolver. 
+> [!NOTE]
+> names resolved by mDNS (commonly: `something.local`) will NOT work, as the WiFi module doesn't have an mDNS resolver. 
 2. Substitute YYYYYYYYYYY with the IP/port of your MQTT broker. rethink-cloud hosts a separate private MQTT broker for the appliances, but it is not meant to be used by other clients (except for development and/or debugging).
 3. Note that the https port is configured as 4433 instead of the default 443 to avoid permission issues. You may change it to 443 if you know what you're doing.
-4. The server will expose a management interface on the port specified by `management_port`. **Anyone connecting to this port will be able to manage the rethink instance.** Use your firewall to limit access as needed. Removing the `management_port` setting will disable the management interface.
+4. The server will expose a management interface on the port specified by `management_port`.
+> [!CAUTION]
+> **Anyone connecting to this port will be able to manage the rethink instance.** Use your firewall to limit access as needed. Removing the `management_port` setting will disable the management interface.
 
 ## Step 3: start the server
 
@@ -112,7 +115,11 @@ During initial setup, the appliance will try to connect to `common.lgthinq.com:4
 $ iptables -t nat -I PREROUTING -d <my local ip> -p tcp --dport 443 -j REDIRECT --to-port 4433
 ```
 
-**NOTE** this DNS redirect will interfere with the "bridge mode", so make sure that outgoing requests from the `rethink` instance are not affected, or remove the redirect after the setup phase.
+> [!WARNING]
+> this DNS redirect will interfere with the "bridge mode", so make sure that outgoing requests from the `rethink` instance are not affected, or remove the redirect after the setup phase.
+
+> [!WARNING]
+> If using DNS redirects, make sure to set a non-zero time-to-live value. The modem firmware doesn't handle zero TTL values properly.
 
 ## Step 5: configure your device
 
@@ -140,7 +147,8 @@ rethink.lan /route/certificate?name=aws-iot
 clip/provisioning/devices/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX { ... }
 ```
 
-If the output stops at `common.lgthinq.com /route`, re-check if the hostname you specified in [config.json](#step-2-configuration) is a proper DNS name.
+> [!TIP]
+> If the output stops at `common.lgthinq.com /route`, re-check if the hostname you specified in [config.json](#step-2-configuration) is a proper DNS name.
 
 ## Step 6: done!
 
