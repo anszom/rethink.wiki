@@ -6,6 +6,10 @@ This wiki aims to document the LG ThinQ device ecosystem.
 
 Follow the [installation instructions](Installing-rethink‐cloud)
 
+# Contributing
+
+Want to add support for an appliance that isn't listed below? See the [guide to adding support for a new device](Adding-support-for-a-new-device).
+
 # Home Appliances
 
 - [LG DualCool Standard Wall-mounted Air Conditioner](Appliance%3ARAC_056905_WW) - mostly supported
