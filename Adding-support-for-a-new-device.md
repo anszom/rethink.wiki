@@ -47,7 +47,7 @@ ThinQ2 devices have been observed to use one of two binary formats. Determine wh
 
 ThinQ1 devices (like the [WTDN3 washer](Appliance%3AWTDN3)) use the older XML-style protocol and extend `HADevice` directly.
 
-For **TLV** devices, the [`packet-parser`](https://github.com/anszom/rethink/blob/master/rethink/tools/packet-parser.ts) utility is the main tool for decoding traffic. Run it against the rethink MQTT broker to live-decode every packet a device sends:
+For **TLV** devices, the [`packet-parser`](https://github.com/anszom/rethink/blob/master/tools/packet-parser.ts) utility is the main tool for decoding traffic. Run it against the rethink MQTT broker to live-decode every packet a device sends:
 
 ```
 npx tsx tools/packet-parser.ts <mqtt-hostname[:port]> <device-uuid>
@@ -63,7 +63,7 @@ It prints each TLV element as `t=0x… l=… v=0x… (decimal)`. For **AABB** de
 
 ## Find the closest existing device and use it as a skeleton
 
-Before writing anything, look at the device classes in [`rethink/cloud/devices/`](https://github.com/anszom/rethink/tree/master/rethink/cloud/devices). The protocols for similar devices usually overlap significantly. Pick the most similar supported appliance, and copy it as a starting point. Common code can later be extracted to shared helpers like `fridge_common.ts` and `washer_common.ts`.
+Before writing anything, look at the device classes in [`rethink/cloud/devices/`](https://github.com/anszom/rethink/tree/master/cloud/devices). The protocols for similar devices usually overlap significantly. Pick the most similar supported appliance, and copy it as a starting point. Common code can later be extracted to shared helpers like `fridge_common.ts` and `washer_common.ts`.
 
 Good reference points:
 
@@ -72,7 +72,7 @@ Good reference points:
 - AABB washer/dryer: `F_V8_Y___W.B_2QEUK.ts` (with `washer_common.ts`)
 - ThinQ1 washer: `WTDN3.ts`
 
-Register your new class in [`cloud/ha_bridge.ts`](https://github.com/anszom/rethink/blob/master/rethink/cloud/ha_bridge.ts) by importing it and adding it to `t1deviceTypes` or `t2deviceTypes`, keyed by the device's Model ID. If two models turn out to be exactly compatible, you can map the same class under several IDs.
+Register your new class in [`cloud/ha_bridge.ts`](https://github.com/anszom/rethink/blob/master/cloud/ha_bridge.ts) by importing it and adding it to `t1deviceTypes` or `t2deviceTypes`, keyed by the device's Model ID. If two models turn out to be exactly compatible, you can map the same class under several IDs.
 
 ### TLV devices
 
@@ -105,27 +105,27 @@ Match each app action to the resulting packet, then implement `setProperty()` (o
 
 For the trickiest fields, it helps to see how LG's cloud *interprets* a value, not just how the app displays it. Two complementary techniques:
 
-- **Observe** — run [`lgcloud-monitor.ts`](https://github.com/anszom/rethink/blob/master/rethink/tools/lgcloud-monitor.ts). It logs into the official cloud the way the app does and prints the real-time MQTT notifications the cloud emits about your devices, so you can see the cloud's decoded interpretation of each state update.
-- **Inject** — use the management panel's packet-injection feature (or [`packet-sender`](https://github.com/anszom/rethink/blob/master/rethink/tools/packet-sender.ts) / `packet-sender-device.ts`) to send *modified* device-side packets while bridged, then watch via `lgcloud-monitor` how the cloud parses different field values. This lets you probe enum ranges and edge cases without having to reproduce every physical state on the appliance.
+- **Observe** — run [`lgcloud-monitor.ts`](https://github.com/anszom/rethink/blob/master/tools/lgcloud-monitor.ts). It logs into the official cloud the way the app does and prints the real-time MQTT notifications the cloud emits about your devices, so you can see the cloud's decoded interpretation of each state update.
+- **Inject** — use the management panel's packet-injection feature (or [`packet-sender`](https://github.com/anszom/rethink/blob/master/tools/packet-sender.ts) / `packet-sender-device.ts`) to send *modified* device-side packets while bridged, then watch via `lgcloud-monitor` how the cloud parses different field values. This lets you probe enum ranges and edge cases without having to reproduce every physical state on the appliance.
 
 ```
 npx tsx tools/packet-sender.ts <device-uuid> <a> <s> <b5> <b6> <b7> [t1 v1] ...
 ```
 
-## Add a test and document the device
+## Add a test and submit a PR
 
-- Add a unit test under [`rethink/tests/cloud/devices/`](https://github.com/anszom/rethink/tree/master/rethink/tests/cloud/devices), mirroring an existing one, that feeds captured packets through your class and asserts the decoded properties. Run the suite with `npm test`.
+- Add a unit test under [`rethink/tests/cloud/devices/`](https://github.com/anszom/rethink/tree/master/tests/cloud/devices), mirroring an existing one, that feeds captured packets through your class and asserts the decoded properties. Run the suite with `npm test`.
 - Open a pull request — contributions are welcome!
 
 # LLM-assisted workflow
 
-Much of the manual workflow - watching traffic, correlating device packets with the cloud's interpretation, sweeping field values, drafting the device class - is mostly pattern-matching over packet captures, which an LLM coding agent can do well. The repository ships an [MCP](https://modelcontextprotocol.io) server, [`rethink/tools/mcp-server.ts`](https://github.com/anszom/rethink/blob/master/rethink/tools/mcp-server.ts), that exposes the reverse-engineering toolkit to such an agent. The [Guidelines](#guidelines) above apply just as much here - in particular, you must understand and be able to justify any generated code.
+Much of the manual workflow - watching traffic, correlating device packets with the cloud's interpretation, sweeping field values, drafting the device class - is mostly pattern-matching over packet captures, which an LLM coding agent can do well. The repository ships an [MCP](https://modelcontextprotocol.io) server, [`rethink/tools/mcp-server.ts`](https://github.com/anszom/rethink/blob/master/tools/mcp-server.ts), that exposes the reverse-engineering toolkit to such an agent. The [Guidelines](#guidelines) above apply just as much here - in particular, you must understand and be able to justify any generated code.
 
 ## Setup
 
-The same [Setup](#setup) prerequisites apply: the device must be provisioned and bridged. For cloud observation, log in once with [`lgcloud-monitor.ts`](https://github.com/anszom/rethink/blob/master/rethink/tools/lgcloud-monitor.ts) (it prompts for your country code and a post-login URL, and stores the credentials in `oauth.json`).
+The same [Setup](#setup) prerequisites apply: the device must be provisioned and bridged. For cloud observation, log in once with [`lgcloud-monitor.ts`](https://github.com/anszom/rethink/blob/master/tools/lgcloud-monitor.ts) (it prompts for your country code and a post-login URL, and stores the credentials in `oauth.json`).
 
-Register the server with your agent. With Claude Code, a checked-in [`.mcp.json`](https://github.com/anszom/rethink/blob/master/rethink/.mcp.json) already declares it:
+Register the server with your agent. With Claude Code, a checked-in [`.mcp.json`](https://github.com/anszom/rethink/blob/master/.mcp.json) already declares it:
 
 ```json
 {
@@ -152,9 +152,9 @@ The server exposes the tools below. Everything that encodes or decodes packets u
 - **`cloud_start` / `cloud_stop` / `read_cloud`** — live capture of the real LG cloud's MQTT notification feed — the cloud's *decoded interpretation* of each state update. This is the ground-truth oracle (cf. [Cross-check](#cross-check-against-the-lg-clouds-own-parsing)) and works even for devices rethink can't translate yet.
 - **`inject`** — send a packet. `fromDevice` fakes a device→cloud packet (safe); `toDevice` sends a command that **actuates the appliance** and is gated behind an explicit confirmation. Injection waits for rethink to echo the packet back, so an unknown id / dropped packet is a real error rather than a silent no-op.
 - **`probe`** — the active-learning loop: sweep one field across a list of values, inject each as a fromDevice packet, and report how the cloud reacted to each — mapping enum ranges without physically reproducing every state. Each result carries `delivered` (did rethink accept it) and `observed` (the cloud's reaction), so "the cloud saw it but didn't react" is distinguishable from "never delivered".
-- **`read_capture`** — read a JSONL capture file produced by [`rethink-capture.ts`](https://github.com/anszom/rethink/blob/master/rethink/tools/rethink-capture.ts), for offline analysis.
+- **`read_capture`** — read a JSONL capture file produced by [`rethink-capture.ts`](https://github.com/anszom/rethink/blob/master/tools/rethink-capture.ts), for offline analysis.
 
-For a recorded, file-based session, [`rethink-capture.ts`](https://github.com/anszom/rethink/blob/master/rethink/tools/rethink-capture.ts) writes a device's wire traffic and the time-aligned cloud notifications to one JSONL timeline, with inline annotations you type as you operate the appliance:
+For a recorded, file-based session, [`rethink-capture.ts`](https://github.com/anszom/rethink/blob/master/tools/rethink-capture.ts) writes a device's wire traffic and the time-aligned cloud notifications to one JSONL timeline, with inline annotations you type as you operate the appliance:
 
 ```
 npx tsx tools/rethink-capture.ts --cloud <mgmt-host[:port]> <device-uuid> capture.jsonl
@@ -168,7 +168,9 @@ npx tsx tools/rethink-capture.ts --cloud <mgmt-host[:port]> <device-uuid> captur
 4. For ambiguous fields, the agent runs `probe` to sweep candidate values and read the cloud's interpretation directly.
 5. The agent drafts the device class (using the [skeleton](#find-the-closest-existing-device-and-use-it-as-a-skeleton) guidance), builds test packets with `encode_packet`, and runs `npm test`, iterating until the decode round-trips.
 
-The [finishing steps](#add-a-test-and-document-the-device) — a unit test, an `Appliance:` wiki page, a pull request — are the same as the manual workflow.
+Alternatively, instead of the live `device_start` / `cloud_start` buffers (steps 2–3), record a session to a file with [`rethink-capture.ts`](https://github.com/anszom/rethink/blob/master/tools/rethink-capture.ts) while you operate the appliance, then have the agent analyse it offline with `read_capture`. This decouples the hands-on data-gathering from the analysis — handy when the two happen at different times or on different machines — and yields a single annotated timeline you can re-read and share. The active-probing step (4) still needs a live connection.
+
+The [finishing steps](#add-a-test-and-submit-a-pr) — a unit test and a pull request — are the same as the manual workflow.
 
 ## Caveats
 
