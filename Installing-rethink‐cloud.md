@@ -9,7 +9,7 @@ You will need:
 - a basic understanding of networking, specifically the ability to redirect connections within your network
 - a Linux server to host `rethink-cloud`
 - a MQTT broker (for example mosquitto)
-- a Linux computer with Wi-Fi for initial setup
+- an Android device or a Linux computer with Wi-Fi for initial setup
 - a [supported](Home#Home-Appliances) ThinQ appliance for the best experience, or an unsupported one if you are willing to work on [adding support](Supporting-new-devices) for it :) Note that the [bridge](Bridge) utility works with unsupported appliances too!
 - [HomeAssistant](https://www.home-assistant.io/) - not required, but rethink-cloud will not be very useful on its own.
 - [Docker](https://docker.com/) - optional
@@ -127,11 +127,32 @@ WARNING: the modem (the wi-fi module in the appliance) doesn't clear its setting
 to ensure that setting up your appliance with `rethink` doesn't impact its abilities to work with the official cloud. **However, you 
 proceed at your own risk**
 
+### Option A: using an Android device
+
+1. Download the [companion app](https://github.com/anszom/rethink-setup-android/releases).
+2. Connect to your home Wi-Fi run "check DNS redirection". If any problems appear, revisit steps 1-4.
+3. Select "provision a device", enter your home Wi-Fi credentials and tap "next"
+4. Connect to the Wi-Fi network offered by the device (see [here](SetupProtocol) for details)
+5. The "start setup" button should activate, tap it to proceed with the provisioning.
+6. In case of the AC, it should beep several times, afterwards it will connect to your Wi-Fi network and `rethink-cloud`, assuming that you've configured everything correctly
+
+### Option B: using a Linux PC
+
 1. Download the `rethink` repo on your Wi-Fi-capable Linux machine. This needs to be done manually even if you are using docker to run the server!
 2. Enter wifi setup mode on your device (for the AC it's a two-key combo on the remote)
 3. Connect to the Wi-Fi network offered by the device (see [here](SetupProtocol) for details)
 4. Run `npx tsx rethink-setup.ts 192.168.120.254 YOUR_SSID YOUR_PASSWORD`
 5. In case of the AC, it should beep several times, afterwards it will connect to your Wi-Fi network and `rethink-cloud`, assuming that you've configured everything correctly
+
+### Option C: using the official LG app
+
+This option is not recommended. Also, it works only with Thinq2 devices.
+
+1. The `common.lgthinq.com` DNS redirect may interfere with the official APP, so disable it temporarily.
+2. Download the LG ThinQ app, create an account, log in
+3. Proceed through the steps for provisioning the devices to the official cloud. Just before connecting to the device's Wi-Fi, re-enable the `common.lgthinq.com` redirect
+
+### either way:
 
 For Thinq2 devices, the expected output of `rethink-cloud` will look like this:
 ```
