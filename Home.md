@@ -19,6 +19,7 @@ Want to add support for an appliance that isn't listed below? See the [guide to 
 - [Washing Machine (name unknown)](Appliance%3AY_V8_Y___W.B32QEUK) - preliminary support,
 - [F2J7HG1W, Washing Machine](Appliance%3AWTDN3) - mostly supported,
 - [F4WV709P1E, Front-Loading Washing Machine](Appliance%3AF_V8_Y___W.B_2QEUK) - preliminary support
+- [W4WR70E61, Washer/Dryer Combo](Appliance%3AY_V8_F___W.B_2QEUK) - preliminary support
 - [WH20STR2.FA Water Heater](Appliance%3AWHT_056905_WW) - [not yet supported](https://github.com/anszom/rethink/issues/21),
 
 # Modules
