@@ -20,24 +20,27 @@ Note that rethink-cloud replaces the original ThinQ cloud (from the POV of your 
 
 ## Step 1: install rethink-cloud
 
-### Option A: Manual installation
+You can either use Docker CLI, Docker Compose or install rethink manually.
+
+### Option A: Docker CLI
+
+This targets the rolling `dev` release. We may introduce versioned releases later.
 
 ```
-$ git clone https://github.com/anszom/rethink
-$ cd rethink
-$ npm install
-$ npm run build
+docker run -d --name rethink --restart unless-stopped --network host -v $(pwd)/data:/app/data ghcr.io/anszom/rethink:dev
 ```
 
-### Option B: Docker-based setup
-
-TODO: write better instructions
+The `data` directory will be created & filled with rethink's configuration & state files. The configuration file will be placed at `data/config.json`. Stop the container to edit the configuration file:
 
 ```
-docker run -d --name rethink --restart unless-stopped --network host -v $(pwd)/rethink-docker-config:/app/data ghcr.io/anszom/rethink:dev
+docker stop rethink
 ```
 
-or docker-compose.yml:
+After you fill in the configuration file, you will need to start the container again.
+
+### Option B: Docker Compose
+
+Create docker-compose.yml:
 
 ```
 services:
@@ -50,50 +53,49 @@ services:
     network_mode: host
 ```
 
+Run `docker compose up`.
+
+The `data` directory will be created & filled with rethink's configuration & state files. The configuration file will be placed at `data/config.json`. Stop the container (Ctrl+C) to edit the configuration file. After you fill in the configuration file, you will need to start the container again.
+
+### Option C: Manual installation
+
+```
+$ git clone https://github.com/anszom/rethink
+$ cd rethink
+$ npm install
+$ npm run build
+```
+
+Note that in the default configuration, rethink-cloud listens on port 443. Binding to this port is not allowed for unprivileged processes. It is *NOT RECOMMENDED* to run rethink-cloud as root. Use port forwarding or another solution (like authbind) to allow rethink access to port 443. Docker has its own translation layer which handles this by default.
+
 ## Step 2: configuration
 
-Edit the `config.json` file. The important parts have been marked in the example below with XXXXXXXXXXXX and YYYYYYYYYYY. The remaining parts can be left as default.
-
-```
-{
-	"hostname": "XXXXXXXXXXXX",
-
-	"homeassistant": {
-		"mqtt_url": "YYYYYYYYYYY",
-		"discovery_prefix": "homeassistant",
-		"rethink_prefix": "rethink",
-	},
-
-	"ca_key_file": "ca.key",
-	"ca_cert_file": "ca.cert",
-	"https_port": 4433,
-	"mqtts_port": 8884,
-	"mqtt_port": 1884,
-	"thinq1_https_port": 46030,
-	"thinq1_port": 47878,
-	"management_port": 44401,
-
-	"bridge": {
-		"storage_path": "./state"
-	},
-
-	"log": [ "status", "incoming", "HTTPS", "publish", "MGMT" ]
-
-}
-```
-
-1. Substitute XXXXXXXXXXXX with the hostname of the server hosting rethink-cloud. This must be a DNS name resolvable from your local network. You may keep the default if you configure `rethink.lan` to resolve to the right address.
+Edit the `config.json` file. Technically this is a `jsonc` file, so js-style comments are allowed. Focus on the following values:
+- `hostname` - needs to point to the machine running rethink. This can't be an IP address, it must be a name that can be resolved by regular DNS from your local network. You may keep the default if you configure `rethink.lan` to resolve to the right address.
 > [!NOTE]
 > names resolved by mDNS (commonly: `something.local`) will NOT work, as the WiFi module doesn't have an mDNS resolver. 
-2. Substitute YYYYYYYYYYY with the IP/port of your MQTT broker. rethink-cloud hosts a separate private MQTT broker for the appliances, but it is not meant to be used by other clients (except for development and/or debugging).
-3. Note that the https port is configured as 4433 instead of the default 443 to avoid permission issues. You may change it to 443 if you know what you're doing.
-4. The server will expose a management interface on the port specified by `management_port`.
+- `homeassistant` -> `mqtt_url`: point this to the IP/port of your MQTT broker. rethink-cloud hosts a separate private MQTT broker for the appliances, but it is not meant to be used by other clients (except for development and/or debugging).
+- `*_port`: listening port settings. See the jsonc comments for details.
+- `management_port`: the server will expose a management interface
 > [!CAUTION]
 > **Anyone connecting to this port will be able to manage the rethink instance.** Use your firewall to limit access as needed. Removing the `management_port` setting will disable the management interface.
 
 ## Step 3: start the server
 
-Manually:
+### Docker CLI
+
+```
+docker run -d --name rethink --restart unless-stopped --network host -v $(pwd)/data:/app/data ghcr.io/anszom/rethink:dev
+```
+
+### Docker Compose
+
+```
+docker compose up -d
+```
+
+### Manual
+
 ```
 $ npm run start
 Rethink cloud ready
@@ -102,18 +104,13 @@ HA mqtt connection established
 
 ```
 
-Startup scripts are left as an exercise for the reader. Contributions are welcome :)
-
-TODO: docker instructions
+### All variants:
 
 You can connect to the port specified `management_port` to verify that the server is running.
 
 ## Step 4: redirecting connections
 
-During initial setup, the appliance will try to connect to `common.lgthinq.com:443`. You will need to redirect the connection to reach your `rethink-cloud` instance. Any method is acceptable, I've placed a fake DNS record to redirect the connections to my local IP, and used iptables to change the port:
-```
-$ iptables -t nat -I PREROUTING -d <my local ip> -p tcp --dport 443 -j REDIRECT --to-port 4433
-```
+During initial setup, the appliance will try to connect to `common.lgthinq.com:443`. You will need to redirect the connection to reach your `rethink-cloud` instance. Any method is acceptable, the simplest is to create a a fake DNS record to redirect the connections to your rethink IP.
 
 > [!WARNING]
 > this DNS redirect will interfere with the "bridge mode", so make sure that outgoing requests from the `rethink` instance are not affected, or remove the redirect after the setup phase.
