@@ -47,6 +47,25 @@ ThinQ2 devices have been observed to use one of two binary formats. Determine wh
 
 ThinQ1 devices (like the [WTDN3 washer](Appliance%3AWTDN3)) use the older XML-style protocol and extend `HADevice` directly.
 
+### ThinQ1 devices
+
+ThinQ1 devices extend `HADevice` directly and use the older XML/JSON protocol described in [Thinq1CloudProtocol](Thinq1CloudProtocol). See [WTDN3.ts](https://github.com/anszom/rethink/blob/master/cloud/devices/WTDN3.ts) or [F3L2CNV4W_WIFI.ts](https://github.com/anszom/rethink/blob/master/cloud/devices/F3L2CNV4W_WIFI.ts) for a reference skeleton.
+
+The key difference from TLV/AABB devices: LG publishes the model's own byte-layout spec, called `modelJson`, describing field offsets, enums, error codes, and every defined command for that specific model. You very rarely need to guess a ThinQ1 field's meaning from traffic alone - you read it out of the spec, and use captured traffic mainly to *confirm* your reading of it rather than to discover it from scratch.
+
+**Fetching modelJson (and its language pack) for a model:**
+
+1. Install [`wideq`](https://github.com/sampsyo/wideq): `pip install git+https://github.com/sampsyo/wideq`
+2. Log into the *same* LG account used for [bridge mode](Bridge) with wideq's own `example.py` script, which writes a `wideq_state.json` refresh token.
+3. Use wideq's `Client.get_device(device_id)` / `Client.model_info(device)` to fetch the model's `modelJson` (`ModelInfo.data`). `device.model_info_url` is just a `modelJsonUrl` field LG returns as part of the account's device listing, so this works for *any* device on the account, ThinQ1 or [ThinQ2](Thinq2CloudProtocol) alike - it's not ThinQ1-specific, just more essential there since there's no generic packet decoder for this protocol.
+4. The same device listing also carries a `langPackModelUrl`/`langPackModelUri` field - fetch that too. `modelJson`'s `Value` enums store LG's internal localization keys (e.g. `@WM_STATE_POWER_OFF_W`), not human-readable names; the language pack is what resolves those into actual text.
+
+Cross-reference `modelJson`'s `Monitoring.protocol` (byte offsets), `Value` (enum/bit definitions), `ControlWifi.action` (command definitions, including the exact `Cmd`/`CmdOpt`/`Value`/`Data` template for each), and any course/mode tables specific to the appliance type, against what you see in bridged traffic. Treat `modelJson` as authoritative for field meaning, but still confirm against real captures where you can - a documented bit can still need a specific real-world value to actually take effect (e.g. a washer's InitialBit, which has to be set even though a bare 0 looks equally "off" on paper).
+
+A couple of general HTTP-side gotchas worth knowing before you start:
+- Any `/lgehadm/...` or `/api/...` endpoint your device calls that isn't yet handled in [`cloud/thinq1/http.ts`](https://github.com/anszom/rethink/blob/master/cloud/thinq1/http.ts) silently falls through to a generic empty-JSON response - watch the `HTTPS` log topic, not just the persistent-socket traffic, or you'll miss real requests your device is making.
+- `/lgehadm/report/diagmon` doesn't send `x-lgedm-deviceid` as a header like every other endpoint does - the device id only exists inside the body, as `Report.devId`.
+
 For **TLV** devices, the [`packet-parser`](https://github.com/anszom/rethink/blob/master/tools/packet-parser.ts) utility is the main tool for decoding traffic. Run it against the rethink MQTT broker to live-decode every packet a device sends:
 
 ```
@@ -116,6 +135,9 @@ npx tsx tools/packet-sender.ts <device-uuid> <a> <s> <b5> <b6> <b7> [t1 v1] ...
 
 - Add a unit test under [`rethink/tests/cloud/devices/`](https://github.com/anszom/rethink/tree/master/tests/cloud/devices), mirroring an existing one, that feeds captured packets through your class and asserts the decoded properties. Run the suite with `npm test`.
 - Open a pull request — contributions are welcome!
+
+> [!TIP]
+> If an entity needs its own `availability` override different from the device-level one (e.g. a control that should show unavailable mid-cycle), use the list form - `availability: [{ topic: ... }]` - not the singular `availability_topic`. Home Assistant's MQTT discovery schema treats those two forms as mutually exclusive per entity; since the device itself already declares a list-form `availability` (for online/offline tracking), mixing in a component with the singular form makes HA silently reject that whole component - the entity just never appears, with no obvious error unless you check HA's own log (`homeassistant.components.mqtt.entity`, "two or more values in the same group of exclusion 'availability'").
 
 # LLM-assisted workflow
 
