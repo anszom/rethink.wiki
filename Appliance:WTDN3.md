@@ -1,7 +1,7 @@
 ThinQ Model ID: `WTDN3`
 Platform: Thinq1
 
-This is a washing machine. It communicates with the ["AABB" protocol](AABBProtocol).
+This is a washing machine, using the [ThinQ1 protocol](Thinq1CloudProtocol).
 
 # Partially-decoded capture data
 
