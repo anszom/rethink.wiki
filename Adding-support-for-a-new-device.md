@@ -8,6 +8,7 @@ The general approach is reverse-engineering: get the device talking, watch its t
 - Do not implement behaviour such as timers, schedules or safety locks. The user can configure these in Home Assistant, where they belong.
 - If the device's internal safety features can be circumvented, do not do so intentionally.
 - LLM-generated code is fine — as long as you understand it and can provide a rationale for the decisions taken. Unexplained or unreviewed generated code will not be accepted.
+- See the [CONTRIBUTING.md](https://github.com/anszom/rethink/blob/master/CONTRIBUTING.md) file in the repository for details. **If using an LLM, point it to the file to review your code before submitting**.
 
 # Setup
 
