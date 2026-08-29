@@ -34,6 +34,8 @@ Enable [bridge mode](Bridge) for the device. In bridge mode, rethink forwards th
 
 In the bridge mode, the official LG app keeps working, so you can **toggle real settings and issue real commands** and watch what travels over the wire. Each packet sent to/from the device can be observed in the management panel and rethink-cloud logs.
 
+With the bridge mode enabled, you can also use the rethink management panel to fetch the `modelJSON` file from LG. It contains various metadata describing the device and its protocol. Depending on the device, it may contain more or less useful information, but it will certainly be useful for cross-referencing.
+
 # Manual workflow
 
 With the device provisioned and bridged, this is the classic loop: identify the protocol, watch traffic while you operate the device, figure out the fields, and encode them in a device class.
