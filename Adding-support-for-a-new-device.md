@@ -47,10 +47,11 @@ Before anything else, check whether LG publishes `modelJson` for your specific m
 
 **Fetching modelJson (and its language pack) for a model:**
 
-1. Install [`wideq`](https://github.com/sampsyo/wideq): `pip install git+https://github.com/sampsyo/wideq`
-2. Log into the *same* LG account used for [bridge mode](Bridge) with wideq's own `example.py` script, which writes a `wideq_state.json` refresh token.
-3. Use wideq's `Client.get_device(device_id)` / `Client.model_info(device)` to fetch the model's `modelJson` (`ModelInfo.data`). `device.model_info_url` is just a `modelJsonUrl` field LG returns as part of the account's device listing, so this works for any device on the account.
-4. The same device listing also carries a `langPackModelUrl`/`langPackModelUri` field - fetch that too. `modelJson`'s `Value` enums store LG's internal localization keys (e.g. `@WM_STATE_POWER_OFF_W`), not human-readable names; the language pack is what resolves those into actual text.
+1. Recent versions of `rethink` allow you to download the modelJson file via the management panel. Bridge mode needs to be enabled, same as below. If this doesn't work, follow the remaining steps.
+2. Install [`wideq`](https://github.com/sampsyo/wideq): `pip install git+https://github.com/sampsyo/wideq`
+3. Log into the *same* LG account used for [bridge mode](Bridge) with wideq's own `example.py` script, which writes a `wideq_state.json` refresh token.
+4. Use wideq's `Client.get_device(device_id)` / `Client.model_info(device)` to fetch the model's `modelJson` (`ModelInfo.data`). `device.model_info_url` is just a `modelJsonUrl` field LG returns as part of the account's device listing, so this works for any device on the account.
+5. The same device listing also carries a `langPackModelUrl`/`langPackModelUri` field - fetch that too. `modelJson`'s `Value` enums store LG's internal localization keys (e.g. `@WM_STATE_POWER_OFF_W`), not human-readable names; the language pack is what resolves those into actual text.
 
 For **ThinQ1** devices this isn't optional - see [ThinQ1 devices](#thinq1-devices) below, there's no generic packet decoder for that protocol at all, so `modelJson` is the primary tool, not a supplement. For **TLV/AABB** devices, treat it as a valuable cross-check: `modelJson`'s `Monitoring.protocol`/`Value`/`ControlWifi.action` sections can hand you field names and enum values you'd otherwise have to infer purely from captured traffic - worth checking before you start guessing.
 
