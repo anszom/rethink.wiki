@@ -19,17 +19,19 @@ Response: JSON
 
 ## Request certificates from apiServer
 
-1. Request: ```https://common.lgthinq.com/route/certificate```
+The hostname shown below (`eic-common.lgthinq.com`) will vary from region to region - it comes from the `apiServer` response shown above.
+
+1. Request: ```https://eic-common.lgthinq.com/route/certificate```
 
    Response: ```{"resultCode": "0000", "result": ["common-server", "aws-iot"]}```
 
-2. Request: ```https://common.lgthinq.com/route/certificate?name=common-server```
+2. Request: ```https://eic-common.lgthinq.com/route/certificate?name=common-server```
 
    Response: ```{"resultCode": "0000", "result": {"certificatePem": "pem-formatted certificate"}}```
 
    - `certificatePem` will be used as a trusted certificate when connecting to the apiServer
 
-3. Request: ```https://common.lgthinq.com/route/certificate?name=aws-iot```
+3. Request: ```https://eic-common.lgthinq.com/route/certificate?name=aws-iot```
 
    Response: ```{"resultCode": "0000", "result": {"certificatePem": "pem-formatted certificate"}}```
 
@@ -37,7 +39,7 @@ Response: JSON
 
 ## Submit Certificate Signing Request
 
-Request: ```POST https://apiServer/device/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/certificate```
+Request: ```POST https://eic-common.lgthinq.com/device/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/certificate```
 - the request body contains the pem-formatted CSR
 
 Response: ```{"resultCode":"0000", "result":{"certificatePem":"pem-formatted certificate"}}```
