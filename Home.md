@@ -21,6 +21,7 @@ Want to add support for an appliance that isn't listed below? See the [guide to 
 - [F4WV709P1E, Front-Loading Washing Machine](Appliance%3AF_V8_Y___W.B_2QEUK) - preliminary support
 - [W4WR70E61, Washer/Dryer Combo](Appliance%3AY_V8_F___W.B_2QEUK) - mostly supported
 - [WH20STR2.FA Water Heater](Appliance%3AWHT_056905_WW) - [not yet supported](https://github.com/anszom/rethink/issues/21),
+- [RHX5009NHB, Heat Pump Dryer](Appliance%3ASDH_GVX5_6211) - high level of support
 
 # Modules
 
