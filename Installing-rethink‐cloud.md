@@ -10,7 +10,7 @@ You will need:
 - a Linux server to host `rethink-cloud`
 - a MQTT broker (for example mosquitto)
 - an Android device or a Linux computer with Wi-Fi for initial setup
-- a [supported](Home#Home-Appliances) ThinQ appliance for the best experience, or an unsupported one if you are willing to work on [adding support](../Adding-support-for-a-new-device) for it :) Note that the [bridge](Bridge) utility works with unsupported appliances too!
+- a [supported](Home#Home-Appliances) ThinQ appliance for the best experience, or an unsupported one if you are willing to work on [adding support](Adding-support-for-a-new-device) for it :) Note that the [bridge](Bridge) utility works with unsupported appliances too!
 - [HomeAssistant](https://www.home-assistant.io/) - not required, but rethink-cloud will not be very useful on its own.
 - [Docker](https://docker.com/) - optional
 
